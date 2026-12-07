@@ -126,6 +126,28 @@ cancellation details” can refer to a linked section whose rows are inputs. Fol
 for execution is a design concern. A reference link should be able to remain a reference, and a link
 that expands a routine needs an explicit, explainable place in the resulting sequence.
 
+### What a realistic journey looks like
+
+Read
+[Retry a cancellation without refunding twice](../examples/store/retry-cancellation-without-double-refund.spec.md)
+as if a support specialist handed it to you. The payment provider accepts the first refund request,
+but the reply never reaches the store. A retry should finish the cancellation without sending a
+second payment. “Refund completed” is only an intermediate observation. The author asks to see
+exactly one refund for each payment method in the provider's records, one unit returned to stock,
+and one cancellation email.
+
+The spec leaves the implementation to the engineers. They can simulate a lost reply, reuse the
+binding that reads order history, and provide an observation for each outcome. The author can review
+the payment table, choose when to retry, and decide what would count as a false pass. A future
+report could point directly to the refund expectation and show that the debit card received two €20
+refunds. That tells the author which rule failed.
+
+This is the most complete authoring example. The
+[simpler cancellation journey](../examples/store/cancel-before-shipment.md) isolates linked form
+data and row-scoped actions, while [Recover a draft](../examples/recover-a-draft.md) reduces the
+language problem to one word. All three are Markdown inputs the structural parser can read. Browser
+execution of the store journeys remains a design target.
+
 ### Let the glossary explain the product
 
 A glossary is where a team explains the terms an author can rely on, in words the whole team can

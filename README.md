@@ -15,6 +15,9 @@ those statements to actions and assertions and running the journey in Playwright
 **[Read the fundamentals](docs/FUNDAMENTALS.md)** for the full case for author-owned tests, the
 architecture, and the language research behind it.
 
+**[Read a full example spec](examples/store/retry-cancellation-without-double-refund.spec.md)** to
+see what an operations specialist could write when a lost reply makes a refund look like it failed.
+
 ## What the holds desk would write
 
 Here is the proposed authoring experience for a fictional circulation system.
