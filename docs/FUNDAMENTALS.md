@@ -33,7 +33,9 @@ browser journeys is still in design. The examples below describe the intended au
 - [Why ownership matters](#why-ownership-matters)
 - [What people write and maintain](#what-people-write-and-maintain)
 - [How a document becomes a test](#how-a-document-becomes-a-test)
+- [Follow one sentence from source to result](#follow-one-sentence-from-source-to-result)
 - [What a result owes the author](#what-a-result-owes-the-author)
+- [What teams need to run it safely](#what-teams-need-to-run-it-safely)
 - [The language research](#the-language-research)
 - [What we will prove first](#what-we-will-prove-first)
 - [Engineering notes](#engineering-notes)
@@ -148,6 +150,42 @@ data and row-scoped actions, while [Recover a draft](../examples/recover-a-draft
 language problem to one word. All three are Markdown inputs the structural parser can read. Browser
 execution of the store journeys remains a design target.
 
+### A business rule can have more than one example
+
+The retry scenario tells a story. A decision table is better when the point is to see how one change
+in the starting state changes the outcome. A fictional store could write this next to the
+cancellation journey:
+
+```md
+# What cancelling an unshipped order does to its payment
+
+Use the [unshipped order](#unshipped-order) as the starting point for each row. Cancel the order.
+Check what happened to the money on its original payment method.
+
+| Payment before cancellation | What the payment record must show  | What must not happen       |
+| --------------------------- | ---------------------------------- | -------------------------- |
+| Not yet authorized          | No payment activity                | A charge or refund appears |
+| Authorized, not captured    | The authorization was released     | A charge or refund appears |
+| Captured                    | A refund returned the captured sum | The money stays with us    |
+
+## Unshipped order
+
+- The order is packed and has no tracking number.
+- The order is still in the shipping queue.
+```
+
+In the middle row, a refund is a bug even though it sounds like a good outcome. The store never
+collected the money. In the last row, releasing a hold is not enough. This is the kind of
+distinction that gets lost if a developer translates every row to “the order was cancelled.” Each
+row needs its own starting state, observation, and verdict. How a table marks a set of independently
+executable cases is a design question. The example is not a promise that every Markdown table is a
+test.
+
+Authors should also be able to describe how a workflow proceeds when things go wrong: a provider
+accepts a request but never answers, an upload rejects one row, or a stale form has to be reopened.
+“The reply never reaches the store” is a condition the spec author can reason about. A mock
+response, a seeded record, or a simulated connection failure is the engineering team's choice.
+
 ### Let the glossary explain the product
 
 A glossary is where a team explains the terms an author can rely on, in words the whole team can
@@ -183,6 +221,14 @@ particular occurrence refers to a state to arrange, a value to compare, or a lab
 interpretation. A phrase may have several candidates in different contexts. The system should retain
 those candidates and their source spans until it can justify a decision.
 
+“Open Refunds,” “Wait for the refund,” and “The refund must be €20” can use the same product
+vocabulary for three purposes: a navigation target, a readiness condition, and a monetary assertion.
+A lookup can tell us that a heading or alias matched. To go further, we need the sentence, its
+surrounding section, and the operations the application supports. If two glossary entries use the
+same alias, the author should be able to see both candidates and the links that led to them.
+Changing the link or making a scope explicit is better than asking everyone to memorize an invisible
+precedence rule.
+
 ### Let developers connect meaning to the application
 
 Technical bindings are reusable contracts. A store engineer can define how to arrange a captured
@@ -195,6 +241,41 @@ Keep glossary Markdown readable by product contributors. Choose the backing reso
 technical file. The same setup instruction may use seeded data locally, a mock service in CI, or a
 browser routine in a test environment. Changes to the fulfillment mechanism should preserve the
 product meaning that the author can inspect.
+
+### What a first team would set up
+
+Start with one product area, a glossary small enough to read, and a handful of reusable
+capabilities. A project might organize them like this. The filenames illustrate ownership, not a
+required configuration format.
+
+```text
+specs/
+  orders/
+    cancel-an-unshipped-order.md
+    retry-a-cancellation.md
+glossary/
+  payments/
+    authorization.md
+    captured-payment.md
+    refund.md
+test-support/
+  bindings/
+    orders.ts
+    payments.ts
+  fixtures/
+    packed-order.ts
+```
+
+The support specialist writes the first cancellation example with QA. Engineering provides bindings
+that arrange the order, perform the cancellation, and observe the payment record. The next author
+adds the captured-versus-authorized cases without editing those bindings. If the team has to write a
+bespoke adapter for every new row, it has learned something useful: the binding is at the wrong
+level, or the authoring surface hasn't earned its keep.
+
+The adoption test runs in both directions. Move a button without changing the product rule and
+repair only the binding. Then change which charges a cancellation must return and repair only the
+spec. The review should show why each edit was necessary. Neither role should need to maintain a
+second description of the same rule.
 
 ## How a document becomes a test
 
@@ -293,6 +374,65 @@ previews, and match traces are useful for debugging, auditing, and migration. Th
 reproducible and traceable to the spec. Teams shouldn't need to check in generated test or fixture
 code to run an ordinary journey.
 
+## Follow one sentence from source to result
+
+In the retry example, the author says that the payment provider's records must show
+[exactly one completed refund per payment method](../examples/store/retry-cancellation-without-double-refund.spec.md#expected-outcome).
+That expectation is deliberately stronger than “Refund completed.” Here is what the proposed
+pipeline would have to establish before it could count the scenario as a pass.
+
+1. **Keep the evidence.** Anchor the assertion to its list item and keep the link to the original
+   payment table. Retain the identity of the order introduced in setup and the two rows that give
+   the amounts. A table header describes a column; it is not a check to execute.
+2. **Resolve the claim.** “Exactly one” applies separately to each payment method. “Completed”
+   excludes pending or failed refunds. “For the amounts in the original payment” refers to the rows
+   in the linked table. Neither a count of one across the whole order nor a total of €28 is
+   sufficient on its own.
+3. **Choose a binding that can observe it.** A binding that reads order history can establish the
+   workflow reached “Refund completed.” It cannot establish how many refunds the payment provider
+   recorded. If no approved binding can read that evidence, the runner must report that it could not
+   check the expectation. It must not substitute a screen it knows how to read.
+4. **Preserve the sequence.** The retry follows “Refund status unknown.” The observation of the
+   refund records follows completion and reload. The two waits name observable conditions. A fixed
+   sleep is not evidence that either condition happened.
+5. **Compare and report.** These are two different checks, for the gift card and the debit card. The
+   reader should be able to see which check failed without opening a trace or reading the
+   implementation of a selector.
+
+For example, a future report might look like this. This is a design sketch, not current CLI output.
+
+```text
+BEHAVIOR FAILED · Retry a cancellation without refunding twice
+examples/store/retry-cancellation-without-double-refund.spec.md:31
+
+Expected: exactly one completed refund per original payment method.
+Observed: gift card €8 once; debit card €20 twice.
+Evidence: payment provider's records for this test order, after the retry.
+```
+
+“The refund is correct” should stop earlier. A reviewer might mean the sum, the destination, the
+count, or all three. The project should be able to show the competing readings and ask which one
+matters. A test author may choose a narrower check on purpose. The system cannot make that choice on
+their behalf.
+
+### Review the interpretation before it can run
+
+A useful review answers ordinary questions. Which order does “it” refer to? Did that phrase mean to
+wait for a result or to assert it? Which price or amount came from which table row? What binding can
+establish that the answer is right? A reviewable plan needs to retain those answers alongside the
+original words, even if a browser never opens.
+
+A saved approval should apply to a particular sentence in context. If the author changes “exactly
+one” to “at least one,” the earlier approval is no longer evidence. An alias pointing to a different
+concept, a changed table, or a binding with a new meaning can invalidate it too. One proposed model
+is to record the accepted reading, its source, the versions and configuration that affected it, and
+why it won over alternatives. The review format is open; the point is that the tool must be able to
+say what the reviewer approved.
+
+The plan can represent the prerequisites as links between steps. A first runner can follow them in a
+stable order and still report which step was blocked and by what. That gives a later editor or
+visualizer enough information to explain a journey without becoming a second authoring surface.
+
 ## What a result owes the author
 
 An approval marker, a green check, and a confidence score are only useful when a reader knows what
@@ -322,6 +462,33 @@ a stable source identity, schema, and input versions. If choices are pinned, the
 relevant configuration should be part of the key so edits can invalidate them. Browser repeatability
 also depends on the environment, fixtures, clocks, and external services. An explainable plan is a
 prerequisite for reproducibility and a separate property from it.
+
+## What teams need to run it safely
+
+| Material              | Where it belongs                                            | Who can use it                                            |
+| --------------------- | ----------------------------------------------------------- | --------------------------------------------------------- |
+| Journeys and glossary | Markdown owned by the consuming project                     | People who write and review the product examples          |
+| Bindings and fixtures | Reviewed technical files with an explicit invocation root   | The engineering team and the configured test runtime      |
+| Accepted test plan    | An inspectable projection tied to source and input versions | The reviewer and runner, until the relevant inputs change |
+| Runtime evidence      | A test report or a retained debug artifact                  | Authorized readers under the team's retention policy      |
+
+An application module can run code as soon as it is loaded. Treat configured binding and fixture
+modules like any other trusted test code. Opening a Markdown file should not be enough to import
+code, send its contents to a remote service, or approve a side effect. A runner should use a known
+environment and isolated test data. Checking a refund in a fixture store does not authorize creating
+one against a live account.
+
+A local preview should be able to show a partially interpreted spec without loading a browser or
+taking an action. A CI run should verify only the accepted plan and fail when missing evidence would
+otherwise lead to a false pass. Source, accepted interpretations, and observed effects should be
+separately inspectable. A snapshot of the plan helps a reviewer; it does not prove that the
+application behaved as expected.
+
+Keep the default execution path free of remote language requests. If a team opts into remote advice,
+it should know which fragments of the spec and glossary are sent, what is removed, and what can be
+retained. Use explicit scope, bounded context, timeouts, and a local-only option. Do not treat
+provider output as instructions to run. Reports and debug exports deserve the same care: a
+screenshot or network trace can expose data that was never present in the spec.
 
 ## The language research
 
@@ -359,6 +526,24 @@ evidence used to evaluate a design.
 - For any optional advisory or normalization stage, compare with the baseline on the same held-out
   data. Publish changed outcomes, regressions, and the cost of the comparison. A null result can be
   a reason to keep the simpler path.
+
+A pilot can start with a page of passages that invite reasonable disagreement. Ask annotators
+independently to mark the span, name the competing readings, and say whether the intended check is
+determinate in context. Record which evidence changed their judgment: a heading, a nearby sentence,
+a glossary definition, a table row, or none of those. Agreeing that a verb is imperative is a
+different outcome from agreeing which action it denotes. Don't collapse them in the score.
+
+| Contrast                                                 | What it probes                                        |
+| -------------------------------------------------------- | ----------------------------------------------------- |
+| “Open refunds.” / “Open refunds are excluded.”           | An imperative verb versus an adjective in a subject   |
+| “Wait for the refund.” / “Check the refund has arrived.” | A readiness condition versus an assertion             |
+| “Refund each payment once.” / “Refund the order once.”   | What the quantifier and count apply to                |
+| “Cancel it before shipping.” after two orders are named  | Whether the referent can be recovered or is ambiguous |
+
+Score early on what matters to an author: whether the intended claim survives, what the system can
+safely check, and how much work it takes to repair a rejected reading. The goal is not to maximize
+the number of sentences that produce a plan. The goal is for more of the plans that do run to test
+what their authors meant, with a useful explanation for the rest.
 
 Advisory can propose an alias, a reading, or a missing dependency. It can help authors see what
 their phrasing leaves open. Suggestions become relevant to execution only after checks or review
