@@ -119,7 +119,8 @@ payment and inventory.
 Bring a rule from a tool you know: one a plausible test could pass for the wrong reason. Make a
 fictional example and name the observation that would catch the mistake. The
 [participation guide](docs/participate.md) has starting points for spec authors, test engineers,
-researchers, and sponsors. The [roadmap](docs/roadmap.md) lists the work still open.
+researchers, and sponsors. See the [roadmap](docs/roadmap.md) and pick a
+[first issue](docs/first-issues.md).
 
 Maintained by [Fernando Camargo](https://github.com/fernandocamargo). Project code is licensed under
 the [Apache License 2.0](LICENSE).
