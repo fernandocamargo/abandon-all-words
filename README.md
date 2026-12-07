@@ -12,6 +12,9 @@ colleagues review and what the test system runs.
 **Status:** You can parse that file today and trace each statement back to its source. Connecting
 those statements to actions and assertions and running the journey in Playwright is still in design.
 
+**[Read the fundamentals](docs/FUNDAMENTALS.md)** for the full case for author-owned tests, the
+architecture, and the language research behind it.
+
 ## What the holds desk would write
 
 Here is the proposed authoring experience for a fictional circulation system.
