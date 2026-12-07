@@ -1,0 +1,161 @@
+{
+  "raw": {
+    "diagnostics": [],
+    "requestId": "9b8114af834b311b0ef1db2e940164dd95e263190b5d77fae63b17cd89489476",
+    "schemaVersion": "linguistics/raw/v0",
+    "sentences": [
+      {
+        "constituency": null,
+        "diagnostics": [],
+        "id": "flows.md#sentence-1",
+        "text": "Open Reports.",
+        "tokens": [
+          {
+            "deprel": "amod",
+            "head": 1,
+            "index": 0,
+            "lemma": "open",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Open"
+          },
+          {
+            "deprel": "root",
+            "head": null,
+            "index": 1,
+            "lemma": "report",
+            "morph": {
+              "Number": "Plur"
+            },
+            "pos": "NOUN",
+            "span": {
+              "end": 12,
+              "start": 5
+            },
+            "tag": "NNS",
+            "text": "Reports"
+          },
+          {
+            "deprel": "punct",
+            "head": 1,
+            "index": 2,
+            "lemma": ".",
+            "morph": {},
+            "pos": "PUNCT",
+            "span": {
+              "end": 13,
+              "start": 12
+            },
+            "tag": ".",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "constituency": null,
+        "diagnostics": [],
+        "id": "flows.md#sentence-2",
+        "text": "Save it.",
+        "tokens": [
+          {
+            "deprel": "root",
+            "head": null,
+            "index": 0,
+            "lemma": "save",
+            "morph": {
+              "Mood": "Imp",
+              "VerbForm": "Fin"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Save"
+          },
+          {
+            "deprel": "obj",
+            "head": 0,
+            "index": 1,
+            "lemma": "it",
+            "morph": {
+              "Case": "Acc",
+              "Gender": "Neut",
+              "Number": "Sing",
+              "Person": "3",
+              "PronType": "Prs"
+            },
+            "pos": "PRON",
+            "span": {
+              "end": 7,
+              "start": 5
+            },
+            "tag": "PRP",
+            "text": "it"
+          },
+          {
+            "deprel": "punct",
+            "head": 0,
+            "index": 2,
+            "lemma": ".",
+            "morph": {},
+            "pos": "PUNCT",
+            "span": {
+              "end": 8,
+              "start": 7
+            },
+            "tag": ".",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "tool": {
+      "backend": "stanza",
+      "stanzaModelDir": "/tmp/aaw-stanza-resources",
+      "stanzaPackage": "ewt",
+      "stanzaProcessors": "tokenize,mwt,pos,lemma,depparse",
+      "versions": {
+        "stanza": "1.10.1"
+      }
+    }
+  },
+  "schemaVersion": "linguistics/raw-document/v0",
+  "sentenceSourceMap": [
+    {
+      "headingPath": ["Flows"],
+      "id": "flows.md#sentence-1",
+      "index": 0,
+      "markdownKind": "statement",
+      "span": {
+        "end": 24,
+        "start": 11
+      },
+      "text": "Open Reports."
+    },
+    {
+      "headingPath": ["Flows"],
+      "id": "flows.md#sentence-2",
+      "index": 1,
+      "markdownKind": "statement",
+      "span": {
+        "end": 35,
+        "start": 27
+      },
+      "text": "Save it."
+    }
+  ],
+  "source": {
+    "contentHash": "8fd51ad310da84755dd5613e41298eefe5425d2147f6c5e5b6f2b531f72ea487",
+    "lineCount": 5,
+    "path": "flows.md"
+  }
+}

@@ -1,0 +1,7 @@
+.feedback
+.git
+.refs
+node_modules
+tmp
+**/dist
+**/node_modules

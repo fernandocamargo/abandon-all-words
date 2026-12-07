@@ -1,0 +1,40 @@
+{
+  "name": "abandon-all-words-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Markdown-native human spec interpreter experiments for Abandon All Words.",
+  "type": "module",
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "build": "pnpm -r build",
+    "check": "pnpm run build && pnpm run lint && pnpm test && pnpm run format:check",
+    "format": "prettier --write \"*.{md,json,js,ts,yaml}\" \"{docs,examples}/**/*.md\" \"packages/**/*.{md,json,jsonc,yml,yaml,js,mjs,cjs,ts}\"",
+    "format:check": "prettier --check \"*.{md,json,js,ts,yaml}\" \"{docs,examples}/**/*.md\" \"packages/**/*.{md,json,jsonc,yml,yaml,js,mjs,cjs,ts}\"",
+    "lint": "eslint \"packages/**/*.ts\"",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.7.2",
+    "@eslint/compat": "^2.1.0",
+    "@eslint/js": "^10.0.1",
+    "@total-typescript/ts-reset": "^0.6.1",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^26.0.0",
+    "@types/ramda": "^0.32.0",
+    "@types/unist": "^3.0.3",
+    "effect": "^3.21.4",
+    "eslint": "^10.5.0",
+    "eslint-plugin-functional": "^10.0.0",
+    "eslint-plugin-import": "^2.32.0",
+    "prettier": "^3.8.4",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "dependencies": {
+    "msw": "^2.14.6",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5",
+    "valibot": "^1.4.1"
+  }
+}

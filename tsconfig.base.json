@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "declaration": true,
+    "declarationMap": true,
+    "exactOptionalPropertyTypes": true,
+    "forceConsistentCasingInFileNames": true,
+    "ignoreDeprecations": "6.0",
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUncheckedSideEffectImports": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "paths": {
+      "@aaw/cli": ["packages/cli/src/index.ts"],
+      "@aaw/cli/*": ["packages/cli/src/*.ts"],
+      "@aaw/core": ["packages/core/src/index.ts"],
+      "@aaw/core/*": ["packages/core/src/*.ts"],
+      "@aaw/markdown": ["packages/markdown/src/index.ts"],
+      "@aaw/markdown/*": ["packages/markdown/src/*.ts"],
+      "@aaw/prose-ast": ["packages/prose-ast/src/index.ts"],
+      "@aaw/prose-ast/*": ["packages/prose-ast/src/*.ts"],
+      "@everything-dies/abandon-all-words": ["packages/abandon-all-words/src/index.ts"],
+      "@everything-dies/abandon-all-words/*": ["packages/abandon-all-words/src/*.ts"]
+    },
+    "rootDir": ".",
+    "strict": true,
+    "target": "ES2022",
+    "types": ["node", "@total-typescript/ts-reset"],
+    "verbatimModuleSyntax": true
+  }
+}

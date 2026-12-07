@@ -1,0 +1,28 @@
+{
+  "name": "@aaw/prose-ast",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./*": {
+      "types": "./dist/src/*.d.ts",
+      "import": "./dist/src/*.js"
+    }
+  },
+  "types": "./dist/src/index.d.ts",
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"package.json\" \"tsconfig.json\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"package.json\" \"tsconfig.json\"",
+    "lint": "cd ../.. && eslint \"packages/prose-ast/src/**/*.ts\" \"packages/prose-ast/test/**/*.ts\"",
+    "test": "cd ../.. && node --test --test-reporter=dot packages/prose-ast/dist/test"
+  },
+  "dependencies": {
+    "@aaw/core": "workspace:*",
+    "@aaw/markdown": "workspace:*"
+  }
+}

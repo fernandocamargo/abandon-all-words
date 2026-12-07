@@ -1,0 +1,170 @@
+{
+  "raw": {
+    "diagnostics": [],
+    "requestId": "9b8114af834b311b0ef1db2e940164dd95e263190b5d77fae63b17cd89489476",
+    "schemaVersion": "linguistics/raw/v0",
+    "sentences": [
+      {
+        "constituency": {
+          "format": "ptb",
+          "parse": "(NP (JJ Open) (NNS Reports) (. .))"
+        },
+        "diagnostics": [],
+        "id": "flows.md#sentence-1",
+        "text": "Open Reports.",
+        "tokens": [
+          {
+            "deprel": "amod",
+            "head": 1,
+            "index": 0,
+            "lemma": "open",
+            "morph": {
+              "Degree": "Pos"
+            },
+            "pos": "ADJ",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "JJ",
+            "text": "Open"
+          },
+          {
+            "deprel": "ROOT",
+            "head": null,
+            "index": 1,
+            "lemma": "Reports",
+            "morph": {
+              "Number": "Plur"
+            },
+            "pos": "PROPN",
+            "span": {
+              "end": 12,
+              "start": 5
+            },
+            "tag": "NNS",
+            "text": "Reports"
+          },
+          {
+            "deprel": "punct",
+            "head": 1,
+            "index": 2,
+            "lemma": ".",
+            "morph": {
+              "PunctType": "Peri"
+            },
+            "pos": "PUNCT",
+            "span": {
+              "end": 13,
+              "start": 12
+            },
+            "tag": ".",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "constituency": {
+          "format": "ptb",
+          "parse": "(S (VP (VB Save) (NP (PRP it))) (. .))"
+        },
+        "diagnostics": [],
+        "id": "flows.md#sentence-2",
+        "text": "Save it.",
+        "tokens": [
+          {
+            "deprel": "ROOT",
+            "head": null,
+            "index": 0,
+            "lemma": "save",
+            "morph": {
+              "VerbForm": "Inf"
+            },
+            "pos": "VERB",
+            "span": {
+              "end": 4,
+              "start": 0
+            },
+            "tag": "VB",
+            "text": "Save"
+          },
+          {
+            "deprel": "dobj",
+            "head": 0,
+            "index": 1,
+            "lemma": "it",
+            "morph": {
+              "Case": "Acc",
+              "Gender": "Neut",
+              "Number": "Sing",
+              "Person": "3",
+              "PronType": "Prs"
+            },
+            "pos": "PRON",
+            "span": {
+              "end": 7,
+              "start": 5
+            },
+            "tag": "PRP",
+            "text": "it"
+          },
+          {
+            "deprel": "punct",
+            "head": 0,
+            "index": 2,
+            "lemma": ".",
+            "morph": {
+              "PunctType": "Peri"
+            },
+            "pos": "PUNCT",
+            "span": {
+              "end": 8,
+              "start": 7
+            },
+            "tag": ".",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "tool": {
+      "backend": "spacy-benepar",
+      "beneparModel": "benepar_en3",
+      "spacyModel": "en_core_web_sm",
+      "versions": {
+        "benepar": "0.2.0",
+        "spacy": "3.8.7"
+      }
+    }
+  },
+  "schemaVersion": "linguistics/raw-document/v0",
+  "sentenceSourceMap": [
+    {
+      "headingPath": ["Flows"],
+      "id": "flows.md#sentence-1",
+      "index": 0,
+      "markdownKind": "statement",
+      "span": {
+        "end": 24,
+        "start": 11
+      },
+      "text": "Open Reports."
+    },
+    {
+      "headingPath": ["Flows"],
+      "id": "flows.md#sentence-2",
+      "index": 1,
+      "markdownKind": "statement",
+      "span": {
+        "end": 35,
+        "start": 27
+      },
+      "text": "Save it."
+    }
+  ],
+  "source": {
+    "contentHash": "8fd51ad310da84755dd5613e41298eefe5425d2147f6c5e5b6f2b531f72ea487",
+    "lineCount": 5,
+    "path": "flows.md"
+  }
+}

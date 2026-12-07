@@ -1,0 +1,649 @@
+{
+  "document": {
+    "schemaVersion": "prose-ast/v1",
+    "source": {
+      "lineCount": 1,
+      "path": "golden.md"
+    },
+    "root": {
+      "kind": "Document",
+      "text": "Cats sleep.",
+      "span": {
+        "start": 0,
+        "end": 11
+      },
+      "attrs": {
+        "level": "document"
+      },
+      "edges": [
+        {
+          "rel": "sentence",
+          "node": {
+            "id": "fixture#sentence-1",
+            "kind": "Sentence",
+            "text": "Cats sleep.",
+            "span": {
+              "start": 0,
+              "end": 11
+            },
+            "attrs": {
+              "cat": "S",
+              "headingPath": [],
+              "index": 0,
+              "level": "statement",
+              "markdownKind": "statement"
+            },
+            "edges": [
+              {
+                "rel": "child",
+                "node": {
+                  "kind": "Clause",
+                  "text": "Cats sleep.",
+                  "span": {
+                    "start": 0,
+                    "end": 11
+                  },
+                  "attrs": {
+                    "cat": "S",
+                    "level": "clause",
+                    "role": "Root"
+                  },
+                  "edges": [
+                    {
+                      "rel": "child",
+                      "node": {
+                        "kind": "NounPhrase",
+                        "text": "Cats",
+                        "span": {
+                          "start": 0,
+                          "end": 4
+                        },
+                        "attrs": {
+                          "cat": "NP",
+                          "level": "phrase",
+                          "func": "SBJ",
+                          "role": "Subject"
+                        },
+                        "edges": [
+                          {
+                            "rel": "child",
+                            "node": {
+                              "id": "t1",
+                              "kind": "Noun",
+                              "text": "Cats",
+                              "span": {
+                                "start": 0,
+                                "end": 4
+                              },
+                              "attrs": {
+                                "deprel": "nsubj",
+                                "head": "t2",
+                                "lemma": "cat",
+                                "level": "token",
+                                "morph": {
+                                  "Number": "Plur"
+                                },
+                                "pos": "NOUN",
+                                "role": "Subject",
+                                "tag": "NNS"
+                              },
+                              "edges": [
+                                {
+                                  "node": {
+                                    "id": "t2",
+                                    "kind": "Verb",
+                                    "text": "sleep",
+                                    "span": {
+                                      "start": 5,
+                                      "end": 10
+                                    },
+                                    "attrs": {
+                                      "deprel": "root",
+                                      "head": null,
+                                      "lemma": "sleep",
+                                      "level": "token",
+                                      "morph": {
+                                        "VerbForm": "Fin"
+                                      },
+                                      "pos": "VERB",
+                                      "role": "Root",
+                                      "tag": "VBP"
+                                    },
+                                    "edges": [],
+                                    "diagnostics": [],
+                                    "confidence": 1,
+                                    "provenance": "grammar"
+                                  },
+                                  "rel": "Subject"
+                                }
+                              ],
+                              "diagnostics": [],
+                              "confidence": 1,
+                              "provenance": "grammar"
+                            }
+                          }
+                        ],
+                        "diagnostics": [],
+                        "confidence": 1,
+                        "provenance": "grammar"
+                      }
+                    },
+                    {
+                      "rel": "child",
+                      "node": {
+                        "kind": "VerbPhrase",
+                        "text": "sleep",
+                        "span": {
+                          "start": 5,
+                          "end": 10
+                        },
+                        "attrs": {
+                          "cat": "VP",
+                          "level": "phrase",
+                          "role": "Root"
+                        },
+                        "edges": [
+                          {
+                            "rel": "child",
+                            "node": {
+                              "id": "t2",
+                              "kind": "Verb",
+                              "text": "sleep",
+                              "span": {
+                                "start": 5,
+                                "end": 10
+                              },
+                              "attrs": {
+                                "deprel": "root",
+                                "head": null,
+                                "lemma": "sleep",
+                                "level": "token",
+                                "morph": {
+                                  "VerbForm": "Fin"
+                                },
+                                "pos": "VERB",
+                                "role": "Root",
+                                "tag": "VBP"
+                              },
+                              "edges": [],
+                              "diagnostics": [],
+                              "confidence": 1,
+                              "provenance": "grammar"
+                            }
+                          }
+                        ],
+                        "diagnostics": [],
+                        "confidence": 1,
+                        "provenance": "grammar"
+                      }
+                    },
+                    {
+                      "rel": "child",
+                      "node": {
+                        "id": "t3",
+                        "kind": "Punctuation",
+                        "text": ".",
+                        "span": {
+                          "start": 10,
+                          "end": 11
+                        },
+                        "attrs": {
+                          "deprel": "punct",
+                          "head": "t2",
+                          "lemma": ".",
+                          "level": "token",
+                          "morph": {},
+                          "pos": "PUNCT",
+                          "role": "Punctuation",
+                          "tag": "."
+                        },
+                        "edges": [
+                          {
+                            "node": {
+                              "id": "t2",
+                              "kind": "Verb",
+                              "text": "sleep",
+                              "span": {
+                                "start": 5,
+                                "end": 10
+                              },
+                              "attrs": {
+                                "deprel": "root",
+                                "head": null,
+                                "lemma": "sleep",
+                                "level": "token",
+                                "morph": {
+                                  "VerbForm": "Fin"
+                                },
+                                "pos": "VERB",
+                                "role": "Root",
+                                "tag": "VBP"
+                              },
+                              "edges": [],
+                              "diagnostics": [],
+                              "confidence": 1,
+                              "provenance": "grammar"
+                            },
+                            "rel": "Punctuation"
+                          }
+                        ],
+                        "diagnostics": [],
+                        "confidence": 1,
+                        "provenance": "grammar"
+                      }
+                    }
+                  ],
+                  "diagnostics": [],
+                  "confidence": 1,
+                  "provenance": "grammar"
+                }
+              }
+            ],
+            "diagnostics": [],
+            "confidence": 1,
+            "provenance": "grammar"
+          }
+        }
+      ],
+      "diagnostics": [],
+      "confidence": 1,
+      "provenance": "grammar"
+    }
+  },
+  "store": {
+    "root": "document",
+    "nodes": {
+      "s1:t1": {
+        "id": "s1:t1",
+        "kind": "Noun",
+        "parent": "s1:p2",
+        "children": [],
+        "attrs": {
+          "deprel": "nsubj",
+          "feats": {
+            "Number": "Plur"
+          },
+          "head": "s1:t2",
+          "index": 0,
+          "lemma": "cat",
+          "level": "token",
+          "span": {
+            "end": 4,
+            "start": 0
+          },
+          "text": "Cats",
+          "role": "Subject",
+          "upos": "NOUN",
+          "xpos": "NNS"
+        },
+        "raw": {
+          "deprel": "nsubj",
+          "head": 1,
+          "index": 0,
+          "lemma": "cat",
+          "morph": {
+            "Number": "Plur"
+          },
+          "pos": "NOUN",
+          "span": {
+            "start": 0,
+            "end": 4
+          },
+          "tag": "NNS",
+          "text": "Cats"
+        }
+      },
+      "s1:p2": {
+        "id": "s1:p2",
+        "kind": "NounPhrase",
+        "parent": "s1:p1",
+        "children": ["s1:t1"],
+        "attrs": {
+          "cat": "NP",
+          "level": "phrase",
+          "role": "Subject",
+          "span": {
+            "end": 4,
+            "start": 0
+          },
+          "text": "Cats"
+        },
+        "raw": {
+          "cat": "NP",
+          "children": [
+            {
+              "cat": "NNS",
+              "children": ["Cats"]
+            }
+          ]
+        }
+      },
+      "s1:t2": {
+        "id": "s1:t2",
+        "kind": "Verb",
+        "parent": "s1:p3",
+        "children": [],
+        "attrs": {
+          "deprel": "root",
+          "feats": {
+            "VerbForm": "Fin"
+          },
+          "head": null,
+          "index": 1,
+          "lemma": "sleep",
+          "level": "token",
+          "span": {
+            "end": 10,
+            "start": 5
+          },
+          "text": "sleep",
+          "role": "Root",
+          "upos": "VERB",
+          "xpos": "VBP"
+        },
+        "raw": {
+          "deprel": "root",
+          "head": null,
+          "index": 1,
+          "lemma": "sleep",
+          "morph": {
+            "VerbForm": "Fin"
+          },
+          "pos": "VERB",
+          "span": {
+            "start": 5,
+            "end": 10
+          },
+          "tag": "VBP",
+          "text": "sleep"
+        }
+      },
+      "s1:p3": {
+        "id": "s1:p3",
+        "kind": "VerbPhrase",
+        "parent": "s1:p1",
+        "children": ["s1:t2"],
+        "attrs": {
+          "cat": "VP",
+          "level": "phrase",
+          "role": "Root",
+          "span": {
+            "end": 10,
+            "start": 5
+          },
+          "text": "sleep"
+        },
+        "raw": {
+          "cat": "VP",
+          "children": [
+            {
+              "cat": "VBP",
+              "children": ["sleep"]
+            }
+          ]
+        }
+      },
+      "s1:t3": {
+        "id": "s1:t3",
+        "kind": "Punctuation",
+        "parent": "s1:p1",
+        "children": [],
+        "attrs": {
+          "deprel": "punct",
+          "feats": {},
+          "head": "s1:t2",
+          "index": 2,
+          "lemma": ".",
+          "level": "token",
+          "span": {
+            "end": 11,
+            "start": 10
+          },
+          "text": ".",
+          "role": "Punctuation",
+          "upos": "PUNCT",
+          "xpos": "."
+        },
+        "raw": {
+          "deprel": "punct",
+          "head": 1,
+          "index": 2,
+          "lemma": ".",
+          "morph": {},
+          "pos": "PUNCT",
+          "span": {
+            "start": 10,
+            "end": 11
+          },
+          "tag": ".",
+          "text": "."
+        }
+      },
+      "s1:p1": {
+        "id": "s1:p1",
+        "kind": "Clause",
+        "parent": "s1",
+        "children": ["s1:p2", "s1:p3", "s1:t3"],
+        "attrs": {
+          "cat": "S",
+          "level": "clause",
+          "role": "Root",
+          "span": {
+            "end": 11,
+            "start": 0
+          },
+          "text": "Cats sleep."
+        },
+        "raw": {
+          "cat": "S",
+          "children": [
+            {
+              "cat": "NP",
+              "children": [
+                {
+                  "cat": "NNS",
+                  "children": ["Cats"]
+                }
+              ]
+            },
+            {
+              "cat": "VP",
+              "children": [
+                {
+                  "cat": "VBP",
+                  "children": ["sleep"]
+                }
+              ]
+            },
+            {
+              "cat": ".",
+              "children": ["."]
+            }
+          ]
+        }
+      },
+      "s1": {
+        "id": "s1",
+        "kind": "Sentence",
+        "parent": "document",
+        "children": ["s1:p1"],
+        "attrs": {
+          "headingPath": [],
+          "id": "fixture#sentence-1",
+          "index": 0,
+          "level": "statement",
+          "markdownKind": "statement",
+          "span": {
+            "end": 11,
+            "start": 0
+          },
+          "text": "Cats sleep."
+        },
+        "raw": {
+          "constituency": {
+            "format": "ptb",
+            "parse": "(S (NP (NNS Cats)) (VP (VBP sleep)) (. .))"
+          },
+          "diagnostics": [],
+          "id": "fixture#sentence-1",
+          "text": "Cats sleep.",
+          "tokens": [
+            {
+              "deprel": "nsubj",
+              "head": 1,
+              "index": 0,
+              "lemma": "cat",
+              "morph": {
+                "Number": "Plur"
+              },
+              "pos": "NOUN",
+              "span": {
+                "start": 0,
+                "end": 4
+              },
+              "tag": "NNS",
+              "text": "Cats"
+            },
+            {
+              "deprel": "root",
+              "head": null,
+              "index": 1,
+              "lemma": "sleep",
+              "morph": {
+                "VerbForm": "Fin"
+              },
+              "pos": "VERB",
+              "span": {
+                "start": 5,
+                "end": 10
+              },
+              "tag": "VBP",
+              "text": "sleep"
+            },
+            {
+              "deprel": "punct",
+              "head": 1,
+              "index": 2,
+              "lemma": ".",
+              "morph": {},
+              "pos": "PUNCT",
+              "span": {
+                "start": 10,
+                "end": 11
+              },
+              "tag": ".",
+              "text": "."
+            }
+          ]
+        }
+      },
+      "document": {
+        "id": "document",
+        "kind": "Document",
+        "parent": null,
+        "children": ["s1"],
+        "attrs": {
+          "level": "document",
+          "lineCount": 1,
+          "path": "golden.md"
+        },
+        "raw": {
+          "lineCount": 1,
+          "path": "golden.md"
+        }
+      }
+    },
+    "indexes": {
+      "byKind": {
+        "Noun": ["s1:t1"],
+        "NounPhrase": ["s1:p2"],
+        "Verb": ["s1:t2"],
+        "VerbPhrase": ["s1:p3"],
+        "Punctuation": ["s1:t3"],
+        "Clause": ["s1:p1"],
+        "Sentence": ["s1"],
+        "Document": ["document"]
+      },
+      "byAttr": {
+        "deprel": {
+          "nsubj": ["s1:t1"],
+          "root": ["s1:t2"],
+          "punct": ["s1:t3"]
+        },
+        "feats": {
+          "{\"Number\":\"Plur\"}": ["s1:t1"],
+          "{\"VerbForm\":\"Fin\"}": ["s1:t2"],
+          "{}": ["s1:t3"]
+        },
+        "head": {
+          "s1:t2": ["s1:t1", "s1:t3"],
+          "null": ["s1:t2"]
+        },
+        "index": {
+          "0": ["s1:t1", "s1"],
+          "1": ["s1:t2"],
+          "2": ["s1:t3"]
+        },
+        "lemma": {
+          "cat": ["s1:t1"],
+          "sleep": ["s1:t2"],
+          ".": ["s1:t3"]
+        },
+        "level": {
+          "token": ["s1:t1", "s1:t2", "s1:t3"],
+          "phrase": ["s1:p2", "s1:p3"],
+          "clause": ["s1:p1"],
+          "statement": ["s1"],
+          "document": ["document"]
+        },
+        "span": {
+          "{\"end\":4,\"start\":0}": ["s1:t1", "s1:p2"],
+          "{\"end\":10,\"start\":5}": ["s1:t2", "s1:p3"],
+          "{\"end\":11,\"start\":10}": ["s1:t3"],
+          "{\"end\":11,\"start\":0}": ["s1:p1", "s1"]
+        },
+        "text": {
+          "Cats": ["s1:t1", "s1:p2"],
+          "sleep": ["s1:t2", "s1:p3"],
+          ".": ["s1:t3"],
+          "Cats sleep.": ["s1:p1", "s1"]
+        },
+        "role": {
+          "Subject": ["s1:t1", "s1:p2"],
+          "Root": ["s1:t2", "s1:p3", "s1:p1"],
+          "Punctuation": ["s1:t3"]
+        },
+        "upos": {
+          "NOUN": ["s1:t1"],
+          "VERB": ["s1:t2"],
+          "PUNCT": ["s1:t3"]
+        },
+        "xpos": {
+          "NNS": ["s1:t1"],
+          "VBP": ["s1:t2"],
+          ".": ["s1:t3"]
+        },
+        "cat": {
+          "NP": ["s1:p2"],
+          "VP": ["s1:p3"],
+          "S": ["s1:p1"]
+        },
+        "headingPath": {
+          "[]": ["s1"]
+        },
+        "id": {
+          "fixture#sentence-1": ["s1"]
+        },
+        "markdownKind": {
+          "statement": ["s1"]
+        },
+        "lineCount": {
+          "1": ["document"]
+        },
+        "path": {
+          "golden.md": ["document"]
+        }
+      }
+    }
+  }
+}

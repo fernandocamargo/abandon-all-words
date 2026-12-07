@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+tmp/
+.refs/
+.git/
+.DS_Store
+*.pdf
+
+# generated — never prettier-format
+pnpm-lock.yaml
+dist/
+packages/**/dist/

@@ -1,0 +1,17 @@
+[tool.ruff]
+line-length = 100
+src = ["packages/cli/tools/linguistics"]
+target-version = "py39"
+
+[tool.ruff.lint]
+ignore = ["UP045"]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+
+[tool.mypy]
+files = ["packages/cli/tools/linguistics"]
+python_version = "3.9"
+strict = true
+
+[[tool.mypy.overrides]]
+ignore_missing_imports = true
+module = ["benepar", "spacy", "spacy.*"]

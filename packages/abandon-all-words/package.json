@@ -1,0 +1,46 @@
+{
+  "name": "@everything-dies/abandon-all-words",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AAW CLI — e2i probe: load a URL, intercept + log the network, report what rendered.",
+  "bin": {
+    "abandon-all-words": "./dist/src/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist",
+    "src/cli.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "build:watch": "tsc -b tsconfig.json --watch --preserveWatchOutput",
+    "format": "prettier --write \"src/**/*.{mjs,ts}\" \"test/**/*.ts\" \"README.md\" \"package.json\" \"tsconfig.json\"",
+    "format:check": "prettier --check \"src/**/*.{mjs,ts}\" \"test/**/*.ts\" \"README.md\" \"package.json\" \"tsconfig.json\"",
+    "lint": "cd ../.. && eslint \"packages/abandon-all-words/src/**/*.ts\" \"packages/abandon-all-words/test/**/*.ts\"",
+    "test": "cd ../.. && node --test --test-reporter=dot packages/abandon-all-words/dist/test"
+  },
+  "dependencies": {
+    "@aaw/core": "workspace:*",
+    "@aaw/markdown": "workspace:*",
+    "@aaw/prose-ast": "workspace:*",
+    "commander": "^15.0.0",
+    "jiti": "^2.7.0",
+    "playwright": "^1.49.0",
+    "tinyglobby": "^0.2.17",
+    "valibot": "^1.4.1"
+  },
+  "devDependencies": {
+    "@types/picomatch": "^4.0.3"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@aaw/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./*": {
+      "types": "./dist/src/*.d.ts",
+      "import": "./dist/src/*.js"
+    }
+  },
+  "types": "./dist/src/index.d.ts",
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "format": "prettier --write \"src/**/*.ts\" \"package.json\" \"tsconfig.json\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"package.json\" \"tsconfig.json\"",
+    "lint": "cd ../.. && eslint \"packages/core/src/**/*.ts\"",
+    "test": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "valibot": "^1.4.1"
+  }
+}
